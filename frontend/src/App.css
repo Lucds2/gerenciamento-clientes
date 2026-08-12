@@ -1,0 +1,653 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS & RESET
+   ========================================================================== */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body {
+  color: #464646;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0px 20px;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: #0077b6;
+  font-size: 3.5rem;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+p.subtitle {
+  color: #6c757d;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   2. MENU DE NAVEGAÇÃO
+   ========================================================================== */
+.menu-navegacao {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  border-bottom: 2px solid #f1f3f5;
+  padding-bottom: 15px;
+}
+
+.menu-navegacao button {
+  background-color: transparent;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #495057;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.menu-navegacao button:hover {
+  background-color: #f1f3f5;
+  color: #0077b6;
+}
+
+.menu-navegacao button.ativo {
+  background-color: #e2f1ff;
+  color: #0077b6;
+}
+
+.menu-navegacao button.ativo-edicao {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+/* ==========================================================================
+   3. TELA DE BOAS-VINDAS
+   ========================================================================== */
+.tela-boas-vindas {
+  max-width: 600px;
+  margin: 60px auto;
+  text-align: center;
+}
+
+.tela-boas-vindas h2 {
+  color: #212529;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.tela-boas-vindas p {
+  color: #6c757d;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   4. BARRA DE BUSCA
+   ========================================================================== */
+.barra-busca {
+  position: relative;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.barra-busca input {
+  width: 100%;
+  max-width: 450px;
+  padding: 14px 20px;
+  border: 2px solid #e9ecef;
+  border-radius: 30px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+.barra-busca input:focus {
+  border-color: #0077b6;
+  box-shadow: 0 0 8px rgba(0, 119, 182, 0.2);
+  outline: none;
+}
+
+/* Botão X flutuante interno da busca */
+.barra-busca .botao-limpar {
+  position: absolute;
+  right: calc(50% - 210px); /* Posiciona relativo ao centro do input de 450px */
+  top: 12px;
+  background: #f1f3f5;
+  border: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  color: #adb5bd;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.barra-busca .botao-limpar:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+/* ==========================================================================
+   5. GRID E CARDS DE CLIENTES / PETS
+   ========================================================================== */
+.lista-clientes h2 {
+  color: #212529;
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 260px));
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.card-cliente {
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  max-width: 260px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.card-cliente:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  border-color: #0077b6;
+}
+
+.card-cliente h3 {
+  margin: 0 0 10px 0;
+  color: #0077b6;
+  font-size: 1.05rem;
+  border-bottom: 1px solid #f1f3f5;
+  padding-bottom: 8px;
+}
+
+.card-cliente p {
+  margin: 5px 0;
+  font-size: 0.85rem;
+  color: #495057;
+}
+
+.card-cliente strong {
+  color: #747d8c;
+  font-weight: 500;
+}
+
+/* Condicionais de Alerta do Card */
+.card-cliente.alerta-atencao {
+  border: 2px solid #ffcc00;
+  background-color: #fffdf0;
+}
+
+.badge-alerta {
+  display: inline-block;
+  background: #ffcc00;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   5.1 BOTÕES DE AÇÃO DOS CARDS (GRID) - AJUSTADO E COMPACTO
+   -------------------------------------------------------------------------- */
+.botoes-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;                        /* Espaço reduzido para dar mais margem interna */
+  margin-top: auto;                /* Empurra os botões sempre para o rodapé do card */
+  padding-top: 15px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.botoes-card button {
+  flex: 1;                         /* Garante que os 3 fiquem matematicamente iguais */
+  padding: 8px 2px;                /* Padding otimizado para as laterais */
+  border-radius: 6px;
+  font-size: 0.72rem;              /* Fonte milimetricamente calculada para resoluções menores */
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.botoes-card button:hover {
+  transform: translateY(-2px);
+}
+
+/* Customização Individual dos Botões */
+.botoes-card .botao-editar {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.botoes-card .botao-editar:hover {
+  background-color: #e2e8f0;
+}
+
+.botoes-card .botao-limpar {
+  background-color: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #ffedd5;
+}
+
+.botoes-card .botao-limpar:hover {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.botoes-card .botao-deletar {
+  background-color: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fee2e2;
+}
+
+.botoes-card .botao-deletar:hover {
+  background-color: #fee2e2;
+}
+
+
+/* ==========================================================================
+   6. FORMULÁRIO DE CADASTRO PREMIUM
+   ========================================================================== */
+.formulario-cadastro {
+  max-width: 550px;
+  margin: 30px auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+.formulario-cadastro h2 {
+  color: #2c3e50;
+  font-size: 1.6rem;
+  margin-top: 0;
+  margin-bottom: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.formulario-cadastro label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5a6c7d;
+  margin-bottom: -10px;
+  display: block;
+}
+
+.formulario-cadastro input[type="text"],
+.formulario-cadastro input[type="number"],
+.formulario-cadastro input[type="date"],
+.formulario-cadastro input:not([type]), /* Fallback */
+.formulario-cadastro select,
+.formulario-cadastro textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #334155;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.formulario-cadastro input:focus,
+.formulario-cadastro select:focus,
+.formulario-cadastro textarea:focus {
+  border-color: #3b82f6;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* Fieldset Opcional de Serviços */
+.secao-servico {
+  border: 2px dashed #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 10px;
+  background-color: #fdfdfd;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.secao-servico legend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3b82f6;
+  padding: 0 10px;
+}
+
+/* Botões do Formulário */
+.formulario-cadastro .botao-salvar {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+  margin-top: 10px;
+  transition: all 0.2s ease;
+}
+
+.formulario-cadastro .botao-salvar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(2, 132, 199, 0.3);
+  filter: brightness(1.1);
+}
+
+.formulario-cadastro .botao-salvar:active {
+  transform: translateY(0);
+}
+
+.formulario-cadastro .botao-cancelar {
+  width: 100%;
+  padding: 12px;
+  background-color: #f1f5f9;
+  color: #64748b;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0;
+  transition: all 0.2s ease;
+}
+
+.formulario-cadastro .botao-cancelar:hover {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+/* ==========================================================================
+   7. MODAL DE COMPROMISSOS (AGENDA INTERATIVA)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-conteudo {
+  background-color: white;
+  padding: 30px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  animation: modalEntrada 0.2s ease-out;
+  box-sizing: border-box;
+}
+
+.modal-conteudo h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 1.3rem;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 12px;
+}
+
+.modal-dados {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.modal-dados p {
+  margin: 0;
+  color: #475569;
+  font-size: 1rem;
+}
+
+.modal-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-modal-excluir {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-modal-excluir:hover {
+  background-color: #dc2626;
+}
+
+.btn-modal-voltar {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-modal-voltar:hover {
+  background-color: #e2e8f0;
+}
+
+/* Animações */
+@keyframes modalEntrada {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* --- DESTAQUE PARA O PRIMEIRO ITEM DO HISTÓRICO --- */
+.card-cliente ul li:first-child {
+  background-color: #f0fdf4; /* Um fundo verde bem sutil de sucesso/novo */
+  border-left: 3px solid #22c55e; /* Barrinha verde lateral indicador */
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #166534;
+  margin-bottom: 6px;
+}
+
+/* --- ESTILO DAS LINHAS DO HISTÓRICO --- */
+.item-historico-lista {
+  margin: 5px 0;
+  font-size: 0.85rem;
+  color: #495057;
+  text-align: left;
+  list-style-type: disc; /* Mantém o pontinho da lista */
+  margin-left: 15px;      /* Espaço para o pontinho não sumir */
+  padding: 3px 6px;
+}
+
+/* --- DESTAQUE VERDE SUTIL PARA A DATA MAIS RECENTE/FUTURA --- */
+.item-historico-lista:first-child {
+  background-color: #e8f5e9;    /* Fundo verde sutil */
+  border-left: 3px solid #2e7d32; /* Barrinha lateral indicadora */
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #1b5e20;
+  list-style-type: none;        /* Remove o pontinho apenas do item destacado */
+  margin-left: 0;
+  margin-bottom: 8px;
+}
+
+.item-historico-lista:first-child strong {
+  color: #1b5e20;
+}
+
+input[type="datetime-local"] {
+  /* Remove a borda padrão do navegador e coloca uma suave */
+  border: 1px solid #e2e8f0; 
+  
+  /* Arredonda os cantos para combinar com o design */
+  border-radius: 8px; 
+  
+  /* Dá espaço para o texto respirar (ajuste conforme seu padrão) */
+  padding: 10px 14px; 
+  
+  /* Define a cor do texto e fundo */
+  color: #4a5568;
+  background-color: #f8fafc; /* Um fundo levemente cinza/azul para dar profundidade */
+  
+  /* Garante que o input ocupe a largura correta */
+  width: 100%; 
+  font-family: inherit;
+  font-size: 16px;
+  
+  /* Remove o outline padrão ao clicar e adiciona um efeito suave */
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* Efeito de foco amigável */
+input[type="datetime-local"]:focus {
+  border-color: #0284c7; /* A cor azul de destaque do seu tema */
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.1);
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f4f4f9;
+}
+
+.login-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 200px;
+}
+
+/* Isso vai centralizar tudo na tela e dar um visual organizado */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 15px; /* Espaço entre os elementos */
+  font-family: sans-serif;
+}
+
+input {
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 250px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+.bem-vindo {
+  color: #084b85;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 30px;
+} 
